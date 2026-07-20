@@ -53,7 +53,7 @@ async function askAI(systemMessage, userMessage) {
       "Authorization": "Bearer " + apiKey,
       "Content-Type": "application/json",
       "HTTP-Referer": location.href,
-      "X-OpenRouter-Title": "AI201 Mini AI Tools"
+      "X-OpenRouter-Title": "AI102 Mini AI Tools"
     },
     body: JSON.stringify(requestBody)
   });

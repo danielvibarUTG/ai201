@@ -1,6 +1,6 @@
-# AI201 Mini AI Tools
+# AI102 Mini AI Tools
 
-A tiny beginner web app for UTG Academy AI201 students.
+A tiny beginner web app for UTG Academy AI102 students.
 
 The project uses:
 
