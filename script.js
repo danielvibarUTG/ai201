@@ -1,12 +1,13 @@
-// This is the OpenRouter website address for chat-style AI requests.
+// This website uses the OpenRouter chat completions API.
 const apiUrl = "https://openrouter.ai/api/v1/chat/completions";
 
-// This is the model our app asks OpenRouter to use.
-const modelName = "openai/gpt-4o-mini";
-
-// These variables connect JavaScript to our HTML elements.
+// querySelector finds an HTML element so JavaScript can use it.
 const apiKeyInput = document.querySelector("#apiKey");
-const saveKeyButton = document.querySelector("#saveKeyButton");
+const modelInput = document.querySelector("#modelName");
+const saveSettings = document.querySelector("#saveSettings");
+
+const tabs = document.querySelectorAll(".tab");
+const tools = document.querySelectorAll(".tool");
 
 const emojiInput = document.querySelector("#emojiInput");
 const emojiButton = document.querySelector("#emojiButton");
@@ -20,24 +21,48 @@ const quizInput = document.querySelector("#quizInput");
 const quizButton = document.querySelector("#quizButton");
 const quizOutput = document.querySelector("#quizOutput");
 
-// localStorage saves small pieces of text in this browser.
+// localStorage remembers small text values in this browser.
 apiKeyInput.value = localStorage.getItem("openrouterKey") || "";
+modelInput.value = localStorage.getItem("openrouterModel") || modelInput.value;
 
-// When the user clicks this button, save the API key.
-saveKeyButton.addEventListener("click", function () {
-  localStorage.setItem("openrouterKey", apiKeyInput.value);
-  alert("Saved! This browser will remember the key.");
+// Save the API key and model name when the settings button is clicked.
+saveSettings.addEventListener("click", function () {
+  localStorage.setItem("openrouterKey", apiKeyInput.value.trim());
+  localStorage.setItem("openrouterModel", modelInput.value.trim());
+  alert("Settings saved for this browser.");
 });
 
-// This function sends one question to the AI and gives back one answer.
+// Tabs let the page show one tool at a time.
+tabs.forEach(function (tab) {
+  tab.addEventListener("click", function () {
+    const toolName = tab.dataset.tool;
+
+    tabs.forEach(function (button) {
+      button.classList.remove("active");
+    });
+
+    tools.forEach(function (tool) {
+      tool.classList.remove("active");
+    });
+
+    tab.classList.add("active");
+    document.querySelector("#" + toolName + "Tool").classList.add("active");
+  });
+});
+
+// This function sends a prompt to OpenRouter and returns the AI answer.
 async function askAI(systemMessage, userMessage) {
   const apiKey = apiKeyInput.value.trim();
+  const modelName = modelInput.value.trim();
 
   if (apiKey === "") {
-    return "Please paste your OpenRouter API key first.";
+    return "Please paste and save an OpenRouter API key first.";
   }
 
-  // The body is the information we send to OpenRouter.
+  if (userMessage.trim() === "") {
+    return "Please type an idea first.";
+  }
+
   const requestBody = {
     model: modelName,
     messages: [
@@ -46,28 +71,30 @@ async function askAI(systemMessage, userMessage) {
     ]
   };
 
-  // fetch is JavaScript's way to call an API on the internet.
-  const response = await fetch(apiUrl, {
-    method: "POST",
-    headers: {
-      "Authorization": "Bearer " + apiKey,
-      "Content-Type": "application/json",
-      "HTTP-Referer": location.href,
-      "X-OpenRouter-Title": "AI102 Mini AI Tools"
-    },
-    body: JSON.stringify(requestBody)
-  });
+  try {
+    const response = await fetch(apiUrl, {
+      method: "POST",
+      headers: {
+        "Authorization": "Bearer " + apiKey,
+        "Content-Type": "application/json",
+        "HTTP-Referer": location.href,
+        "X-OpenRouter-Title": "AI102 Beginner AI Web Tools"
+      },
+      body: JSON.stringify(requestBody)
+    });
 
-  // If something goes wrong, show a helpful message.
-  if (!response.ok) {
-    return "API error: " + response.status + " " + response.statusText;
+    if (!response.ok) {
+      return "API error: " + response.status + " " + response.statusText;
+    }
+
+    const data = await response.json();
+    return data.choices[0].message.content;
+  } catch (error) {
+    return "Network error. Check your internet connection and try again.";
   }
-
-  const data = await response.json();
-  return data.choices[0].message.content;
 }
 
-// Tool 1: turn a sentence into emojis.
+// Tool 1: Emoji Translator
 emojiButton.addEventListener("click", async function () {
   emojiOutput.textContent = "Thinking...";
 
@@ -79,24 +106,24 @@ emojiButton.addEventListener("click", async function () {
   emojiOutput.textContent = answer;
 });
 
-// Tool 2: draw a picture using keyboard characters.
+// Tool 2: ASCII Image Generator
 asciiButton.addEventListener("click", async function () {
   asciiOutput.textContent = "Drawing...";
 
   const answer = await askAI(
-    "Create ASCII art about the user's idea. Keep it about 64 characters wide and 64 lines tall. Use only plain text characters.",
+    "Create ASCII art about the user's idea. Keep it around 64 characters wide. Use plain text only.",
     asciiInput.value
   );
 
   asciiOutput.textContent = answer;
 });
 
-// Tool 3: make a parent-friendly study quiz.
+// Tool 3: Mini Quiz Maker
 quizButton.addEventListener("click", async function () {
   quizOutput.textContent = "Making quiz...";
 
   const answer = await askAI(
-    "Make a short quiz for a 12 year old. Include 5 questions and an answer key. Keep it clear and friendly.",
+    "Make a short quiz for a 12 year old. Include 5 questions and an answer key.",
     quizInput.value
   );
 

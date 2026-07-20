@@ -1,4 +1,4 @@
-# AI102 Mini AI Tools
+# AI102 Beginner AI Web Tools
 
 A tiny beginner web app for UTG Academy AI102 students.
 
@@ -9,21 +9,30 @@ The project uses:
 - JavaScript for button clicks and API calls
 - OpenRouter for AI model access
 
-## Tools
+## Website Sections
+
+- AI tool workspace
+- lesson sequence
+- instructor resources
+- parent-facing course summary
+
+## Student Tools
 
 1. Emoji Translator
 2. ASCII Image Generator
 3. Mini Quiz Maker
 
-The Mini Quiz Maker is the third tool because it is useful, easy to understand,
-and impressive for parents: students can instantly make a study quiz from any
-school topic.
+The Mini Quiz Maker is included because it is useful, easy to understand, and
+impressive for parents: students can instantly make a study quiz from any school
+topic.
 
 ## How To Run
 
-Open `index.html` in a browser.
+Open `index.html` in a browser, or host the repo with GitHub Pages.
 
 Paste an OpenRouter API key into the settings box, then click **Save Key On This Computer**.
+
+The app is static, so it does not need a custom backend or build step.
 
 ## API Key Safety
 

@@ -3,51 +3,139 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI102 Mini AI Tools</title>
+  <title>AI102 - Beginner AI Web Tools</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
-    <h1>AI102 Mini AI Tools</h1>
-    <p class="intro">
-      Three tiny AI tools made with basic HTML, CSS, JavaScript, and OpenRouter.
-    </p>
+  <header class="topbar">
+    <a class="brand" href="#workspace">UTG AI102</a>
+    <nav>
+      <a href="#workspace">Tools</a>
+      <a href="#lessons">Lessons</a>
+      <a href="#instructor">Instructor Kit</a>
+      <a href="#parents">Parents</a>
+    </nav>
+  </header>
 
-    <section class="settings">
-      <h2>API Settings</h2>
-      <label for="apiKey">OpenRouter API Key</label>
-      <input id="apiKey" type="password" placeholder="Paste your key here">
-      <button id="saveKeyButton">Save Key On This Computer</button>
-      <p class="note">
-        Classroom note: browser projects are easy to learn from, but do not hide API keys.
-        Use a limited classroom key.
+  <main>
+    <section id="workspace" class="workspace">
+      <div class="workspaceHeader">
+        <p class="eyebrow">Beginner AI Web Tools</p>
+        <h1>Build three useful AI tools with HTML, CSS, JavaScript, and OpenRouter.</h1>
+        <p>
+          Students learn the full loop: type an idea, click a button, send an API request,
+          receive an AI answer, and show it on the page.
+        </p>
+      </div>
+
+      <div class="appGrid">
+        <aside class="settingsPanel">
+          <h2>Classroom Settings</h2>
+          <label for="apiKey">OpenRouter API Key</label>
+          <input id="apiKey" type="password" placeholder="Paste classroom key">
+
+          <label for="modelName">Model</label>
+          <input id="modelName" value="openai/gpt-4o-mini">
+
+          <button id="saveSettings">Save Settings</button>
+          <p class="small">
+            Teaching note: browser keys are easy for class demos, but not secure for public apps.
+            Use a limited classroom key.
+          </p>
+
+          <div class="diagram">
+            <span>User</span>
+            <span>JavaScript</span>
+            <span>API</span>
+            <span>AI</span>
+          </div>
+        </aside>
+
+        <section class="toolPanel">
+          <div class="tabs" aria-label="AI tools">
+            <button class="tab active" data-tool="emoji">Emoji</button>
+            <button class="tab" data-tool="ascii">ASCII</button>
+            <button class="tab" data-tool="quiz">Quiz</button>
+          </div>
+
+          <article class="tool active" id="emojiTool">
+            <h2>Emoji Translator</h2>
+            <p>Turn a sentence into emojis that represent the idea.</p>
+            <textarea id="emojiInput" placeholder="I built a robot that helps with homework."></textarea>
+            <button id="emojiButton">Translate</button>
+            <pre id="emojiOutput">Emoji output appears here.</pre>
+          </article>
+
+          <article class="tool" id="asciiTool">
+            <h2>ASCII Image Generator</h2>
+            <p>Describe something and generate a text picture.</p>
+            <textarea id="asciiInput" placeholder="A friendly dragon reading a book"></textarea>
+            <button id="asciiButton">Generate Art</button>
+            <pre id="asciiOutput">ASCII art appears here.</pre>
+          </article>
+
+          <article class="tool" id="quizTool">
+            <h2>Mini Quiz Maker</h2>
+            <p>Create a short quiz about any school topic.</p>
+            <textarea id="quizInput" placeholder="Fractions, planets, or Python variables"></textarea>
+            <button id="quizButton">Make Quiz</button>
+            <pre id="quizOutput">Quiz output appears here.</pre>
+          </article>
+        </section>
+      </div>
+    </section>
+
+    <section id="lessons" class="section">
+      <div class="sectionIntro">
+        <p class="eyebrow">Course Flow</p>
+        <h2>Eight simple lessons that build one complete AI website.</h2>
+      </div>
+
+      <div class="lessonGrid">
+        <article><strong>1</strong><h3>AI Tool Tour</h3><p>Use the finished app and learn the input-to-output loop.</p></article>
+        <article><strong>2</strong><h3>HTML Parts</h3><p>Create headings, text boxes, buttons, and output areas.</p></article>
+        <article><strong>3</strong><h3>CSS Layout</h3><p>Make the app clear, readable, and classroom-ready.</p></article>
+        <article><strong>4</strong><h3>Button Clicks</h3><p>Use JavaScript to react when a user clicks.</p></article>
+        <article><strong>5</strong><h3>API Calls</h3><p>Send a message to OpenRouter and wait for a reply.</p></article>
+        <article><strong>6</strong><h3>Prompt Design</h3><p>Change AI behavior by improving instructions.</p></article>
+        <article><strong>7</strong><h3>Debugging</h3><p>Fix keys, empty inputs, network errors, and messy prompts.</p></article>
+        <article><strong>8</strong><h3>Demo Day</h3><p>Polish the app and explain it to parents.</p></article>
+      </div>
+    </section>
+
+    <section id="instructor" class="section split">
+      <div>
+        <p class="eyebrow">Instructor Kit</p>
+        <h2>Everything is designed for a teacher to pick up quickly.</h2>
+        <p>
+          The repo includes an instructor guide, student handout, parent summary,
+          lesson template, and a HyperFrames-style storyboard for the API-call concept.
+        </p>
+      </div>
+
+      <div class="resourceList">
+        <a href="instructor-materials/course-overview.md">Course overview</a>
+        <a href="instructor-materials/lesson-01-openrouter-mini-tools.md">Lesson 01 instructor guide</a>
+        <a href="instructor-materials/student-handouts/lesson-01-student-handout.md">Student handout</a>
+        <a href="instructor-materials/video-scripts/lesson-01-api-call-hyperframes.md">Video storyboard</a>
+        <a href="instructor-materials/parent-summaries/lesson-01-parent-summary.md">Parent summary</a>
+      </div>
+    </section>
+
+    <section id="parents" class="section parentBand">
+      <p class="eyebrow">Parent-Friendly Outcome</p>
+      <h2>Students finish with a real AI website they can explain.</h2>
+      <p>
+        AI102 teaches practical AI literacy: prompts, APIs, web inputs, outputs,
+        and responsible key safety through a project students can actually demo.
       </p>
     </section>
-
-    <section class="tool">
-      <h2>1. Emoji Translator</h2>
-      <p>Type a sentence. The AI turns it into emojis.</p>
-      <textarea id="emojiInput" placeholder="Example: I went to the park with my dog."></textarea>
-      <button id="emojiButton">Translate To Emoji</button>
-      <pre id="emojiOutput">Your emoji answer will appear here.</pre>
-    </section>
-
-    <section class="tool">
-      <h2>2. ASCII Image Generator</h2>
-      <p>Type an image idea. The AI draws it using text characters.</p>
-      <textarea id="asciiInput" placeholder="Example: a rocket flying past the moon"></textarea>
-      <button id="asciiButton">Make ASCII Art</button>
-      <pre id="asciiOutput">Your ASCII art will appear here.</pre>
-    </section>
-
-    <section class="tool">
-      <h2>3. Mini Quiz Maker</h2>
-      <p>Type a topic. The AI makes a short practice quiz.</p>
-      <textarea id="quizInput" placeholder="Example: planets, fractions, or Python loops"></textarea>
-      <button id="quizButton">Make A Quiz</button>
-      <pre id="quizOutput">Your quiz will appear here.</pre>
-    </section>
   </main>
+
+  <footer>
+    <span>UTG Academy Kitsilano</span>
+    <span>AI102 - Beginner AI Web Tools</span>
+  </footer>
 
   <script src="script.js"></script>
 </body>
