@@ -33,6 +33,20 @@ That is simple for students, but it is not secure for a public website.
 For class demos, use a limited OpenRouter key with a small spending limit.
 For a real public website, use a backend server so the key stays hidden.
 
+## Instructor Materials
+
+Instructor materials are in `instructor-materials/`.
+
+The first course-material pass includes:
+
+- course overview
+- reusable lesson template
+- Lesson 01 instructor guide
+- Lesson 01 student handout
+- Lesson 01 HyperFrames-style video storyboard
+- Lesson 01 parent summary
+- reusable course-material pipeline
+
 ## OpenRouter API
 
 This app calls:
