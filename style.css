@@ -1,0 +1,91 @@
+/* The star means "select every element on the page." */
+* {
+  box-sizing: border-box;
+}
+
+/* The body is the whole page. */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f8fb;
+  color: #1f2933;
+}
+
+/* Main holds all of our app content. */
+main {
+  width: min(900px, 92%);
+  margin: 30px auto;
+}
+
+h1 {
+  margin-bottom: 8px;
+}
+
+h2 {
+  margin-top: 0;
+}
+
+.intro {
+  font-size: 18px;
+}
+
+/* Sections group one part of the app. */
+.settings,
+.tool {
+  background: white;
+  border: 1px solid #d8e2ec;
+  border-radius: 8px;
+  margin: 18px 0;
+  padding: 18px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid #bcccdc;
+  border-radius: 6px;
+  font-size: 16px;
+  padding: 10px;
+}
+
+textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+button {
+  background: #2563eb;
+  color: white;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 10px;
+  padding: 10px 14px;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+/* The pre tag keeps spaces and line breaks, which is perfect for ASCII art. */
+pre {
+  background: #102a43;
+  color: #f0f4f8;
+  border-radius: 6px;
+  min-height: 70px;
+  overflow-x: auto;
+  padding: 12px;
+  white-space: pre-wrap;
+}
+
+.note {
+  color: #52606d;
+  font-size: 14px;
+}
